@@ -11,6 +11,7 @@ GitHub Pages で `https://matsue-ai-bridge.github.io/` として公開してい�
 | `events.html` | 開催記録 |
 | `assets/style.css` | サイト全体の見た目（色や文字の大きさ） |
 | `assets/ogp.png` | SNS でリンクを共有したときに出る画像（1200×630） |
+| `assets/favicon.svg`・`favicon-32.png`・`apple-touch-icon.png` | ブラウザのタブやスマホのホーム画面に出るアイコン（湖の青に橋のアーチ） |
 | `.nojekyll` | GitHub Pages に「そのまま公開する」ことを伝えるための空ファイル。消さないでください |
 
 ## よくある更新
