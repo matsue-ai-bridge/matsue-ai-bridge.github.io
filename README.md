@@ -1,6 +1,6 @@
 # MATSUE AI BRIDGE サイト
 
-「MATSUE AI BRIDGE（使う人と支える人をつなぐ、松江のAI勉強会）」の公式サイトのソースです。
+「MATSUE AI BRIDGE（AIを仕事に活かす、松江の勉強会）」の公式サイトのソースです。
 GitHub Pages で `https://matsue-ai-bridge.github.io/` として公開しています。
 
 ## ファイルの構成
