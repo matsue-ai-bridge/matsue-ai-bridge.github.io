@@ -1,0 +1,151 @@
+/* MATSUE AI BRIDGE — サイト共通のスタイル
+   色は「宍道湖の水」と「夕日」から。ここの値を変えると、サイト全体の色が変わります。 */
+:root {
+  --bg: #fbf6f1;        /* 夕凪 */
+  --surface: #fffdfb;
+  --ink: #18252d;
+  --muted: #5b6b75;
+  --line: #e4d9ce;
+  --rule: #18252d;
+  --rule-soft: #b8a999;
+  --water: #1f5f7a;
+  --water-deep: #164a60;
+  --water-soft: #e3eef3;
+  --sunset: #d9622b;
+  --sunset-soft: #fbe9df;
+  --hero: #1f5f7a;
+  --button-off: #66767f;
+  --label-ink: #ffffff;
+  --button-off-ink: #ffffff;
+  --font-head: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11191e; --surface: #18232a; --ink: #e6edf1; --muted: #b6c4cc; --line: #2a3943; --rule: #6f828d; --rule-soft: #4a5c67;
+    --water: #6fb3d2; --water-deep: #0f3444; --water-soft: #1c3340; --sunset: #f08a55; --sunset-soft: #3a2418;
+    --hero: #1a4c62;
+    --button-off: #3b4c56;
+    --label-ink: #11191e;
+    --button-off-ink: #e6edf1;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.8;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--water); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sunset); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.4; text-wrap: balance; margin: 0; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ヘッダー */
+.site-header { background: var(--water-deep); color: #fff; }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-block: 12px; }
+.brand { color: #fff; text-decoration: none; font-family: var(--font-head); font-weight: 900; letter-spacing: .06em; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
+.site-nav a { color: #fff; text-decoration: none; opacity: .85; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+
+/* トップの大見出し */
+.hero { background: var(--hero); color: #fff; }
+.hero .wrap { padding-block: 48px 40px; display: grid; gap: 14px; }
+.hero .eyebrow { font-size: 13px; letter-spacing: .16em; opacity: .85; }
+.hero h1 { font-size: clamp(32px, 7vw, 52px); font-weight: 900; letter-spacing: .04em; }
+.hero .sub { font-family: var(--font-head); font-weight: 700; font-size: clamp(17px, 3.4vw, 22px); }
+.hero .lead { max-width: 40em; margin: 0; opacity: .95; }
+.hero svg { width: 100%; max-width: 520px; height: auto; margin-top: 8px; }
+
+/* 本文 */
+main { padding-block: 8px 64px; }
+section { margin-top: 48px; display: grid; gap: 16px; }
+section > h2 { font-size: 24px; }
+p { margin: 0; }
+.prose { max-width: 40em; }
+
+/* 次回の開催 */
+.next { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 22px 24px; display: grid; gap: 12px; }
+.next .label { justify-self: start; background: var(--sunset); color: var(--label-ink); font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 2px 10px; border-radius: 2px; }
+.next h2 { font-size: 20px; }
+.next dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; }
+.next dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.next dd { margin: 0; }
+.venue-sub { display: block; font-size: 14px; color: var(--muted); }
+/* 申込ボタン：aria-disabled を消すと夕日の橙になります。文字を19pxの太字にして、橙地に白でも読みやすくしています */
+.button { display: inline-block; justify-self: start; background: var(--sunset); color: var(--label-ink); text-decoration: none; font-weight: 700; font-size: 19px; line-height: 1.5; padding: 10px 26px; border-radius: 99px; }
+.button:hover { filter: brightness(.94); }
+.button[aria-disabled="true"] { background: var(--button-off); color: var(--button-off-ink); pointer-events: none; }
+.note { font-size: 13px; color: var(--muted); }
+
+/* 3つの橋 */
+.bridges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; }
+.bridges li { border-top: 1px solid var(--rule); padding-top: 14px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.bridges .num { font-family: var(--font-head); font-weight: 900; color: var(--sunset); font-size: 14px; letter-spacing: .1em; }
+.bridges h3 { font-size: 17px; }
+.bridges p { font-size: 14.5px; color: var(--muted); }
+
+/* 背景色の帯（枠なしで、画面の端から端まで色を敷く） */
+.band { background: var(--water-soft); box-shadow: 0 0 0 100vmax var(--water-soft); clip-path: inset(0 -100vmax); padding-block: 40px; margin-top: 56px; }
+.band + section { margin-top: 56px; }
+
+/* 対象 */
+.audience { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; }
+.audience div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.audience h3 { font-size: 17px; color: var(--water); }
+
+/* 進め方 */
+.ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.ways li { display: grid; gap: 6px; align-content: start; min-width: 0; padding-top: 12px; border-top: 2px solid var(--sunset); }
+.ways h3 { font-size: 17px; }
+
+/* よくある質問 */
+.faq { display: grid; border-top: 1px solid var(--line); max-width: 46em; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 14px 4px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "＋"; color: var(--water); font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 4px 16px; }
+
+/* 開催記録 */
+.doc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 28px clamp(18px, 4vw, 40px); display: grid; gap: 16px; max-width: 46em; }
+.doc h1 { font-size: clamp(24px, 5vw, 30px); }
+.doc h2 { font-size: 19px; margin-top: 12px; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
+.doc ol, .doc ul { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; }
+.doc .meta { color: var(--muted); }
+.doc .closing { text-align: right; }
+.event { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; display: grid; gap: 10px; }
+.event h2 { font-size: 19px; }
+.event .when { color: var(--muted); font-size: 14px; }
+.event dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; }
+.event dt { color: var(--muted); font-size: 14px; }
+.event dd { margin: 0; }
+
+/* フッター */
+.site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.site-footer .wrap { padding-block: 20px 32px; display: grid; gap: 4px; }
+
+@media (max-width: 720px) {
+  .bridges, .audience, .ways { grid-template-columns: 1fr; }
+  .bridges li { border-top-color: var(--rule-soft); }
+}
+@media (max-width: 600px) {
+  .next dl, .event dl { grid-template-columns: 1fr; gap: 0; }
+  .next dt, .event dt { font-size: 13px; padding-top: 0; }
+  .next dd, .event dd { margin-bottom: 10px; }
+}
